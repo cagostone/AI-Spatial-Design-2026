@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> AI空間設計師 · 設計與前端作品集</title>
+<meta name="description" content="林宇軒的作品集：平面設計、動態視覺與前端開發。" />
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+:root{
+  --bg:#f7f8fa;
+  --surface:#ffffff;
+  --surface-2:#eef0f5;
+  --text:#12141a;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --accent-2:#7c3aed;
+  --on-accent:#ffffff;
+  --accent-soft:#eef0ff;
+  --border:#e5e7eb;
+  --glow:rgba(79,70,229,.16);
+  --header-bg:rgba(247,248,250,.84);
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px rgba(16,24,40,.07);
+  --shadow-lg:0 20px 60px rgba(16,24,40,.18);
+  --max:1120px;
+}
+[data-theme="dark"]{
+  --bg:#0b0d12;
+  --surface:#141821;
+  --surface-2:#1b2130;
+  --text:#e8eaf0;
+  --muted:#96a0b1;
+  --accent:#8b8df5;
+  --accent-2:#a78bfa;
+  --on-accent:#0b0d11;
+  --accent-soft:#1b2130;
+  --border:#242b38;
+  --glow:rgba(139,141,245,.18);
+  --header-bg:rgba(11,13,18,.8);
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.65);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",
+    "PingFang TC","Microsoft JhengHei",Roboto,"Helvetica Neue",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+img,video,canvas{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ---------- 提示條 ---------- */
+.tipbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 20px;font-size:.82rem;
+  background:var(--accent-soft);color:var(--accent);
+  border-bottom:1px solid var(--border);
+}
+.tipbar .txt{flex:1 1 280px;min-width:0}
+.tipbar code{background:rgba(79,70,229,.14);padding:.1em .4em;border-radius:5px;font-size:.9em}
+.tipbar .note-close{
+  margin-left:auto;flex:none;border:0;background:none;color:inherit;
+  font-size:1rem;line-height:1;padding:4px 6px;border-radius:6px;opacity:.7;
+}
+.tipbar .note-close:hover{opacity:1;background:rgba(79,70,229,.12)}
+.tipbar[hidden]{display:none}
+
+/* ---------- 導覽 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--header-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo .dot{width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:8px 12px;border-radius:10px;font-size:.9rem;color:var(--muted);
+  white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{color:var(--text);background:var(--surface-2)}
+.icon-btn{
+  flex:none;width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);
+  display:grid;place-items:center;font-size:1rem;line-height:1;
+  transition:background .2s,transform .2s;
+}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:86px 0 62px;overflow:hidden;text-align:center}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-55%;width:900px;height:900px;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,var(--glow),transparent 62%);pointer-events:none;
+}
+.hero .wrap{position:relative}
+.eyebrow{
+  display:inline-block;margin:0 0 20px;padding:6px 15px;border-radius:999px;
+  font-size:.74rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);
+}
+.hero h1{margin:0 0 18px;font-size:clamp(2rem,5.2vw,3.3rem);
+  line-height:1.16;letter-spacing:-.03em;font-weight:800}
+.hero h1 em{font-style:normal;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 auto;max-width:640px;color:var(--muted);font-size:1.05rem}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:12px;font-weight:600;font-size:.95rem;
+  border:1px solid var(--border);background:var(--surface);
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--on-accent);border-color:transparent}
+.stats{
+  display:flex;justify-content:center;gap:clamp(24px,6vw,64px);
+  flex-wrap:wrap;margin-top:46px;padding-top:30px;
+  border-top:1px solid var(--border);
+}
+.stat b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- 區塊 ---------- */
+.section{padding:60px 0}
+.section-head{max-width:660px;margin-bottom:32px}
+.section-head h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;
+  font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.02em;font-weight:800}
+.section-head h2::before{content:"";width:6px;height:20px;border-radius:3px;flex:none;
+  background:linear-gradient(var(--accent),var(--accent-2))}
+.section-head p{margin:0;color:var(--muted)}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{
+  position:relative;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+.thumb img{width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card:hover .thumb img{transform:scale(1.06)}
+.card-body{padding:18px 18px 20px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:.78rem;color:var(--muted);margin-bottom:9px}
+.tag{padding:2px 9px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-weight:700}
+.card h3{margin:0 0 8px;font-size:1.05rem;line-height:1.45;letter-spacing:-.01em}
+.excerpt{margin:0;color:var(--muted);font-size:.9rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:700;color:var(--accent)}
+
+.article-card{cursor:pointer}
+.article-card:hover h3{color:var(--accent)}
+
+.img-card{cursor:zoom-in;margin:0}
+.img-card figcaption{padding:13px 16px;font-size:.92rem;font-weight:600}
+.img-card figcaption span{display:block;font-size:.8rem;font-weight:400;
+  color:var(--muted);margin-top:2px}
+
+.video-card{cursor:pointer}
+.video-frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video-frame video,.video-frame canvas{width:100%;height:100%;object-fit:cover}
+.video-frame::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:0 6px 22px rgba(0,0,0,.4);transition:transform .22s ease;pointer-events:none;
+}
+.video-frame::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);
+  border-left:15px solid #12141a;
+  border-top:9px solid transparent;border-bottom:9px solid transparent;pointer-events:none;
+}
+.video-card:hover .video-frame::before{transform:translate(-50%,-50%) scale(1.12)}
+
+.link-card{display:flex;align-items:center;gap:14px;padding:18px}
+.link-card .ico{flex:none;width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;font-weight:800;font-size:1rem;
+  background:var(--accent-soft);color:var(--accent)}
+.link-card .lc-body{min-width:0}
+.link-card h3{margin:0 0 3px;font-size:1rem}
+.link-card p{margin:0;font-size:.84rem;color:var(--muted)}
+.link-card .arrow{margin-left:auto;flex:none;color:var(--muted);
+  transition:transform .2s,color .2s}
+.link-card:hover .arrow{transform:translate(4px,-2px);color:var(--accent)}
+
+/* ---------- 聯絡 ---------- */
+.contact-box{
+  position:relative;overflow:hidden;text-align:center;
+  padding:clamp(30px,5vw,56px);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;box-shadow:var(--shadow);
+}
+.contact-box::before{
+  content:"";position:absolute;left:50%;top:-70%;width:760px;height:760px;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,var(--glow),transparent 62%);pointer-events:none;
+}
+.contact-box > *{position:relative}
+.contact-box h2{margin:0 0 10px;font-size:clamp(1.5rem,3.4vw,2rem);
+  letter-spacing:-.02em;font-weight:800}
+.contact-box > p{margin:0 auto;max-width:520px;color:var(--muted)}
+.contact-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px;padding:0;margin:30px 0 0}
+.contact-list a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-2);
+  font-size:.9rem;font-weight:600;
+  transition:transform .2s,border-color .2s,color .2s;
+}
+.contact-list a:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 使用說明 ---------- */
+.howto{
+  margin-top:26px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.howto summary{
+  padding:16px 20px;font-weight:700;font-size:.95rem;cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:10px;
+}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:400}
+.howto[open] summary::after{content:"－"}
+.howto .howto-body{padding:0 20px 20px;font-size:.9rem;color:var(--muted)}
+.howto .howto-body p{margin:0 0 .8em}
+.howto .howto-body code{
+  background:var(--surface-2);padding:.12em .4em;border-radius:5px;
+  font-size:.88em;color:var(--text);
+}
+.howto .howto-body ol{margin:0;padding-left:1.3em}
+.howto .howto-body li{margin:.3em 0}
+
+/* ---------- 頁尾 ---------- */
+.site-footer{border-top:1px solid var(--border);padding:34px 0;
+  text-align:center;font-size:.84rem;color:var(--muted)}
+
+/* ---------- 燈箱 ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;padding:24px;
+  background:rgba(6,8,12,.9);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto;
+}
+.lightbox.open{display:flex;align-items:center;justify-content:center}
+.lb-close{
+  position:fixed;top:18px;right:18px;z-index:2;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.05rem;
+  transition:background .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.24)}
+.lb-inner{max-width:min(1100px,100%);margin:auto}
+.lb-inner img,.lb-inner video{
+  max-width:100%;max-height:calc(100vh - 130px);
+  margin:0 auto;border-radius:12px;
+}
+.lb-inner video{background:#000}
+.lb-caption{margin-top:14px;text-align:center;
+  color:rgba(255,255,255,.78);font-size:.9rem}
+
+.lb-inner.is-article{
+  max-width:820px;max-height:calc(100vh - 100px);overflow:auto;
+  padding:clamp(24px,4vw,48px);
+  background:var(--surface);color:var(--text);
+  border-radius:18px;text-align:left;
+}
+.lb-inner.is-article > h2{margin:0 0 10px;
+  font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.35;letter-spacing:-.02em}
+
+.prose{margin-top:22px;font-size:.97rem}
+.prose h2,.prose h3,.prose h4{margin:1.7em 0 .6em;line-height:1.4;letter-spacing:-.01em}
+.prose h2{font-size:1.2rem}
+.prose h3{font-size:1.05rem}
+.prose > *:first-child{margin-top:0}
+.prose p{margin:0 0 1em}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.4em}
+.prose li{margin:.3em 0}
+.prose img{border-radius:12px;margin:1.2em 0}
+.prose blockquote{
+  margin:1.3em 0;padding:.7em 1.2em;
+  border-left:3px solid var(--accent);background:var(--surface-2);
+  border-radius:0 10px 10px 0;color:var(--muted);
+}
+.prose code{background:var(--surface-2);padding:.15em .4em;
+  border-radius:6px;font-size:.9em}
+.prose pre{background:var(--surface-2);padding:16px;border-radius:12px;overflow:auto}
+.prose pre code{background:none;padding:0}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 拖放覆蓋層 ---------- */
+.drop-overlay{
+  position:fixed;inset:0;z-index:150;display:none;
+  align-items:center;justify-content:center;padding:24px;
+  background:rgba(79,70,229,.14);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  pointer-events:none;
+}
+.drop-overlay.show{display:flex}
+.drop-overlay .box{
+  max-width:440px;text-align:center;padding:40px 32px;
+  border:3px dashed var(--accent);border-radius:24px;
+  background:var(--surface);box-shadow:var(--shadow-lg);
+}
+.drop-overlay .box strong{display:block;font-size:1.15rem;margin-bottom:8px}
+.drop-overlay .box span{color:var(--muted);font-size:.9rem}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:200;
+  transform:translate(-50%,16px);
+  padding:11px 22px;border-radius:999px;
+  background:var(--text);color:var(--bg);
+  font-size:.88rem;font-weight:600;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 進場 ---------- */
+.reveal{opacity:0;transform:translateY(16px);
+  transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+
+<body id="top">
+
+<div class="tipbar" id="tipbar">
+  <span class="txt">
+    💡 <strong>這是可直接展示的範例</strong>：所有圖像為內嵌 SVG，影片為 Canvas 即時生成，
+    完全離線。要把內容換成自己的，見頁尾「如何替換內容」。
+  </span>
+  <button class="note-close" type="button" aria-label="關閉提示">✕</button>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo"><span class="dot"></span>AI空間設計師</a>
+    <nav class="nav">
+      <!-- <a href="#articles">文章</a> -->
+      <a href="#gallery">作品</a>
+      <a href="#videos">動態</a>
+      <!-- <a href="#links">連結</a> -->
+      <a href="#contact">聯絡</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切換深色模式">🌙</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">建築設計 · 室內設計 · AI空間設計</p>
+      <h1>把夢想的空間<br>變成<em>可實現</em>的空間</h1>
+      <p class="lead">
+        我是一名AI空間設計師與前端的創作者，擅長把夢想的空間變成可實現的生活空間。
+        這裡放了我的作品、動態實驗與技術筆記。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#gallery">瀏覽作品</a>
+        <a class="btn" href="#contact">與我聯絡</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>件視覺作品</span></div>
+        <div class="stat"><b>0</b><span>篇技術文章</span></div>
+        <div class="stat"><b>2</b><span>支3D動畫影片</span></div>
+        <div class="stat"><b>5</b><span>年實務經驗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="articles"hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>文章</h2>
+        <p>把做決定的過程寫下來，比只放成品更有說服力。</p>
+      </div>
+      <div class="grid" id="articles-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>視覺作品</h2>
+        <p>可點擊放大檢視。</p>
+      </div>
+      <div class="grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>3D動畫影片展示</h2>
+        <p>點擊可放大播放。</p>
+      </div>
+      <div class="grid" id="videos-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="links" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>延伸連結</h2>
+        <p>其他平台與作品集（開啟需連網）。</p>
+      </div>
+      <div class="grid" id="links-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2 id="contact-title">有案子想聊聊？</h2>
+        <p id="contact-text">無論是自地自建、老屋改造，都歡迎來信合作。</p>
+        <ul class="contact-list" id="contact-list"></ul>
+
+        <details class="howto" hidden>
+          <summary>如何替換成自己的內容</summary>
+          <div class="howto-body">
+            <p>這個檔案的所有內容都集中在 JavaScript 的 <code>DATA</code> 物件裡，不需要碰 HTML 結構。</p>
+            <ol>
+              <li>打開檔案，搜尋 <code>const DATA</code>。</li>
+              <li><code>articles</code>：改標題、日期、標籤，<code>content</code> 可寫任意 HTML。</li>
+              <li><code>gallery</code>：把 <code>src</code> 改成 <code>"images/作品.jpg"</code>，或直接拖放圖片到頁面預覽。</li>
+              <li><code>videos</code>：把 <code>src</code> 改成 <code>"videos/demo.mp4"</code>，並移除 <code>anim</code> 欄位。</li>
+              <li><code>contact</code>：換成自己的 Email 與社群連結。</li>
+            </ol>
+            <p style="margin-top:.9em">所有素材建議放在同一層的 <code>images/</code> 與 <code>videos/</code> 資料夾，整個資料夾複製就能帶走。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© <span id="year"></span> AI空間設計 · 歡迎需要3D工程設計的統包商,系統傢俱廚櫃門市,商談合作!</div>
+</footer>
+
+<div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+  <div class="box">
+    <strong>放開以加入預覽</strong>
+    <span>支援 JPG / PNG / GIF / WebP 圖片，以及 MP4 / WebM 影片</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品檢視">
+  <button class="lb-close" type="button" aria-label="關閉">✕</button>
+  <div>
+    <div class="lb-inner" id="lb-inner"></div>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     SVG 藝術作品（內嵌，可完全離線）
+     ========================================================== */
+  const svgUrl = (s) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+
+  const ART = {
+    fluid: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0b1120"/>
+        </linearGradient>
+        <radialGradient id="p1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".95"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="p2"><stop offset="0" stop-color="#22d3ee" stop-opacity=".9"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+        <radialGradient id="p3"><stop offset="0" stop-color="#f472b6" stop-opacity=".85"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#bg)"/>
+      <circle cx="240" cy="220" r="280" fill="url(#p1)"/>
+      <circle cx="580" cy="410" r="320" fill="url(#p2)"/>
+      <circle cx="430" cy="130" r="210" fill="url(#p3)"/>
+    </svg>`),
+
+    grid: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/>
+        </linearGradient>
+        <radialGradient id="core"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></radialGradient>
+      </defs>
+      <rect width="800" height="600" fill="#0b1120"/>
+      <rect width="800" height="600" fill="url(#g)"/>
+      <circle cx="400" cy="300" r="170" fill="none" stroke="url(#ring)" stroke-width="2" opacity=".9"/>
+      <circle cx="400" cy="300" r="118" fill="none" stroke="url(#ring)" stroke-width="1" opacity=".5"/>
+      <circle cx="400" cy="300" r="86" fill="url(#core)"/>
+      <circle cx="400" cy="300" r="4" fill="#fff" opacity=".9"/>
+    </svg>`),
+
+    waves: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#1e1b4b"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="#0b1120"/>
+      <path d="M0 420 Q200 320 400 420 T800 420 V600 H0Z" fill="#312e81" opacity=".85"/>
+      <path d="M0 470 Q200 380 400 470 T800 470 V600 H0Z" fill="#4338ca" opacity=".8"/>
+      <path d="M0 520 Q200 440 400 520 T800 520 V600 H0Z" fill="#6366f1" opacity=".75"/>
+      <circle cx="620" cy="150" r="70" fill="#fbbf24" opacity=".9"/>
+      <circle cx="620" cy="150" r="110" fill="#fbbf24" opacity=".12"/>
+    </svg>`),
+
+    iso: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#bg2)"/>
+      <polygon points="400,110 570,208 400,306 230,208" fill="#818cf8"/>
+      <polygon points="230,208 400,306 400,502 230,404" fill="#4338ca"/>
+      <polygon points="400,306 570,208 570,404 400,502" fill="#6366f1"/>
+      <polygon points="400,110 570,208 400,306 230,208" fill="none" stroke="#c7d2fe" stroke-width="1.5" opacity=".7"/>
+      <circle cx="640" cy="140" r="6" fill="#22d3ee"/>
+      <circle cx="170" cy="460" r="6" fill="#f472b6"/>
+    </svg>`),
+
+    dots: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="d" width="34" height="34" patternUnits="userSpaceOnUse">
+          <circle cx="17" cy="17" r="2.6" fill="#64748b" opacity=".55"/>
+        </pattern>
+        <radialGradient id="mask">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="m"><rect width="800" height="600" fill="url(#mask)"/></mask>
+        <linearGradient id="dd" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="#0b1120"/>
+      <rect width="800" height="600" fill="url(#d)" mask="url(#m)"/>
+      <circle cx="400" cy="300" r="120" fill="url(#dd)" opacity=".9"/>
+      <circle cx="400" cy="300" r="160" fill="none" stroke="url(#dd)" stroke-width="1.5" opacity=".6"/>
+    </svg>`),
+
+    rings: svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <rect width="800" height="600" fill="#0b1120"/>
+      <g fill="none" stroke-width="3">
+        <circle cx="400" cy="300" r="240" stroke="#22d3ee" opacity=".2"/>
+        <circle cx="400" cy="300" r="210" stroke="#38bdf8" opacity=".28"/>
+        <circle cx="400" cy="300" r="180" stroke="#6366f1" opacity=".36"/>
+        <circle cx="400" cy="300" r="150" stroke="#8b5cf6" opacity=".46"/>
+        <circle cx="400" cy="300" r="120" stroke="#a78bfa" opacity=".56"/>
+        <circle cx="400" cy="300" r="90" stroke="#c4b5fd" opacity=".7"/>
+        <circle cx="400" cy="300" r="60" stroke="#e9d5ff" opacity=".85"/>
+      </g>
+      <circle cx="400" cy="300" r="26" fill="#fff" opacity=".95"/>
+    </svg>`)
+  };
+
+  /* ==========================================================
+     ① 內容資料
+     ========================================================== */
+  const DATA = {
+    articles: [
+      {
+        title: "離線優先：為什麼我把作品集做成單一 HTML 檔",
+        date: "2026-02-18",
+        tags: ["設計思維", "前端"],
+        excerpt: "在面試場合打開一份需要連網的作品集，往往就是一場災難。這篇說明我為什麼選擇單檔、離線優先的做法。",
+        cover: ART.fluid,
+        content: `
+          <p>三年前一次面試，會議室的 Wi-Fi 壞了。我的作品集放在某個免費架站平台上，頁面轉了半天只出現破圖。那次經驗之後，我決定把整個作品集做成單一 HTML 檔案。</p>
+
+          <h2>為什麼是單檔</h2>
+          <p>單一檔案有幾個明確的好處：</p>
+          <ul>
+            <li><strong>雙擊就能開</strong>，不需要伺服器、不需要網路，也不怕平台倒閉。</li>
+            <li><strong>寄送容易</strong>，一封 Email 附加檔案就能交付。</li>
+            <li><strong>版本清楚</strong>，每個版本就是一個檔案，不會有「不知道哪份是最新的」問題。</li>
+          </ul>
+
+          <h2>代價是什麼</h2>
+          <p>單檔的明顯限制是體積。如果放高解析度照片，檔案很快會超過 20MB，用 Email 寄送就會被擋。我的作法是：</p>
+          <blockquote>展示用的圖片壓到 1600px 寬、品質 80，真正的高解析度原檔另外放在雲端，需要時再提供連結。</blockquote>
+          <p>另一個限制是搜尋引擎看不到內容。但作品集的主要用途是面試與提案，這兩種情境幾乎都是「當面打開」，SEO 並不是優先考量。</p>
+
+          <h2>實作上的三個決定</h2>
+          <h3>1. 圖片用 SVG 或壓縮過的 JPEG</h3>
+          <p>幾何圖形、圖示、標誌用 SVG，可以無損縮放且檔案極小。照片用 JPEG，控制在 200KB 以內。</p>
+
+          <h3>2. 影片不內嵌</h3>
+          <p>MP4 檔案太大，我改用 Canvas 即時生成動態視覺，或放一段 15 秒的短版預覽，完整版另外給連結。</p>
+
+          <h3>3. 樣式全部內聯</h3>
+          <p>不引入任何 CDN。字體用系統內建，圖示用 Unicode 或 SVG，避免任何外部請求失敗造成的版面崩壞。</p>
+
+          <p>這些取捨讓檔案維持在 500KB 以內，雙擊即開，在任何一台電腦上都能正常展示。</p>
+        `
+      },
+      {
+        title: "用 Canvas 製作零依賴的動態預覽",
+        date: "2026-01-27",
+        tags: ["JavaScript", "Canvas"],
+        excerpt: "不想為了幾秒的動態效果塞進十幾 MB 的影片檔？Canvas 即時運算是一個被低估的選項。",
+        cover: ART.grid,
+        content: `
+          <p>作品集裡的「動態作品」區塊，如果全部用 MP4，檔案體積會迅速失控。我嘗試用 Canvas 即時繪製，把動態效果用程式碼表達，結果檔案幾乎沒有增加。</p>
+
+          <h2>基本做法</h2>
+          <p>核心概念很簡單：一個 canvas 元素、一個繪製函式、一個 <code>requestAnimationFrame</code> 迴圈。</p>
+          <pre><code>function loop(t) {
+  draw(ctx, t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);</code></pre>
+
+          <h2>把它變成「影片」</h2>
+          <p>為了讓使用者能用熟悉的播放器介面觀看，我用了 <code>canvas.captureStream()</code>，把 canvas 的畫面變成串流，直接餵給 video 元素：</p>
+          <pre><code>const stream = canvas.captureStream(30);
+video.srcObject = stream;</code></pre>
+          <p>這樣 video 元素就會即時播放 canvas 的內容，有播放、暫停、全螢幕等原生控制，但背後沒有任何影片檔案。</p>
+
+          <h2>效能注意事項</h2>
+          <ul>
+            <li>解析度不需要太高，960×540 在大螢幕上已經足夠清晰。</li>
+            <li>限制幀率，30fps 對多數動態視覺已經流暢，能省下一半運算。</li>
+            <li>元素離開視窗時暫停迴圈，避免背景持續耗電。</li>
+          </ul>
+
+          <blockquote>把「動態」看作一種可以用程式描述的視覺，而不是必須錄下來的影片，很多體積問題就消失了。</blockquote>
+        `
+      },
+      {
+        title: "作品集的資訊架構：先決定順序，再決定樣式",
+        date: "2025-12-09",
+        tags: ["資訊架構", "心得"],
+        excerpt: "大多數人從配色開始做作品集，但真正影響閱讀體驗的是順序。這篇談我如何安排區塊。",
+        cover: ART.waves,
+        content: `
+          <p>看過不少作品集，視覺很漂亮，但滑了兩分鐘還不知道作者到底擅長什麼。問題通常不在樣式，而在順序。</p>
+
+          <h2>三十秒原則</h2>
+          <p>訪客打開頁面後三十秒內，應該能回答三個問題：</p>
+          <ul>
+            <li>這個人是誰？</li>
+            <li>他擅長什麼？</li>
+            <li>他做過什麼？</li>
+          </ul>
+          <p>我的首頁順序就是照著這三個問題排：一句自我介紹、一組能力標籤、一排代表作品。</p>
+
+          <h2>先給結論，再給細節</h2>
+          <p>每件作品卡片的標題應該直接說出成果，而不是「專案一」「作品二」這種編號。例如：</p>
+          <blockquote>❌ 作品一　　✅ 為新創品牌重設計識別系統，辨識度提升 40%</blockquote>
+          <p>訪客往往只會掃過標題，標題本身就是你的電梯簡報。</p>
+
+          <h2>把最強的放最前面</h2>
+          <p>不要按時間排序，按「說服力」排序。第一件作品決定了對方要不要繼續看下去，哪怕它是兩年前的案子，只要最能代表你，就該放第一。</p>
+
+          <h2>區塊順序建議</h2>
+          <ol>
+            <li>一句話介紹 + 主要能力</li>
+            <li>三到六件代表作</li>
+            <li>過程與思考（文章區）</li>
+            <li>其他平台連結</li>
+            <li>聯絡方式</li>
+          </ol>
+          <p>把「聯絡」放最後不是因為不重要，而是因為它是轉換點，應該出現在對方已經被說服之後。</p>
+        `
+      }
+    ],
+
+    gallery: [
+      { title: "青岩富遇全局透視圖", desc: "預售屋 · 2026", src: "images/work_01.png" },
+      { title: "青岩富遇客廳", desc: "預售屋 · 2026",   src:"images/work_02.png" },
+      { title: "青岩富遇臥室", desc: "預售屋 · 2026",  src: "images/work_03.png" },
+      { title: "青岩富遇櫥房", desc: "預售屋 · 2026",  src: "images/work_04.png" },
+      { title: "青岩富遇衛生間", desc: "預售屋 · 2026",    src: "images/work_05.png" },
+      { title: "青岩富遇預售屋建築物示意圖", desc: "預售屋 · 2026", src:"images/work_06.png" }
+    ],
+
+    videos: [
+      {
+        title: "青嚴富遇東海商圈預售屋2026年",
+        desc: "SketchUp 3D繪製 · 場景動畫製作",
+        src: "videos/videos_01.mp4",
+        poster:"images/videos_01-cover.jpg" 
+      },
+      {
+        title: "歐式小別墅自地自建",
+        desc: "SketchUp 3D繪製 · 場景動畫製作",
+        src: "videos/videos_02.mp4",
+        poster:"images/videos_02-cover.jpg"
+      },
+      {
+        title: "南投電梯地下車庫自地自建",
+        desc: "SketchUp 3D繪製 · 場景動畫製作",
+        src: "videos/videos_03.mp4",
+        poster:"images/videos_03-cover.jpg"
+      }
+    ],
+
+    links: [
+      { title: "GitHub",  url: "https://github.com/",  desc: "開源專案與程式碼", icon: "GH" },
+      { title: "Behance", url: "https://behance.net/", desc: "完整設計作品集",   icon: "Be" },
+      { title: "YouTube", url: "https://youtube.com/", desc: "動態作品與教學",   icon: "YT" },
+      { title: "Medium",  url: "https://medium.com/",  desc: "長篇技術文章",     icon: "Me" }
+    ],
+
+    contact: {
+      title: "有案子想聊聊？",
+      text: "無論建築設計、室內設計、AI空間設計，對有3D工程設計需求的統包商、系統櫃門市，都歡迎來信合作。",
+      items: [
+        { label: "cagostone@gmail.com", href: "mailto:cagostone@gmail.com", icon: "✉️" },
+        { label: "臉書粉絲頁", href: "https://www.facebook.com/passonstone/", icon: "📷" },
+        { label: "LinkedIn",  href: "https://www.linkedin.com/in/newscago",  icon: "💼" },
+        { label: "YouTube",  href: "https://www.youtube.com/@newscago",       icon: "📄" }
+      ]
+    }
+  };
+
+  /* ==========================================================
+     ② 狀態與工具
+     ========================================================== */
+  const state = {
+    articles: DATA.articles,
+    gallery: DATA.gallery.slice(),
+    videos: DATA.videos.slice(),
+    links: DATA.links
+  };
+  const blobUrls = [];
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  function placeholder(label, w, h) {
+    w = w || 1200; h = h || 900;
+    label = String(label || "作品");
+    if (label.length > 18) label = label.slice(0, 18) + "…";
+    const fs = Math.max(26, Math.min(70, Math.round(w / Math.max(9, label.length * 1.5))));
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#0ea5e9"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="100%" height="100%" fill="url(#g)"/>' +
+        '<circle cx="' + (w * 0.82) + '" cy="' + (h * 0.2) + '" r="' + (w * 0.22) + '" fill="rgba(255,255,255,.1)"/>' +
+        '<text x="50%" y="50%" fill="rgba(255,255,255,.94)" font-family="sans-serif" ' +
+          'font-size="' + fs + '" font-weight="700" text-anchor="middle" dominant-baseline="middle">' +
+          label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+        '</text></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  /* ==========================================================
+     ③ Canvas 動畫引擎
+     ========================================================== */
+  function animParticles(ctx, W, H) {
+    const N = 64;
+    const pts = [];
+    for (let i = 0; i < N; i++) {
+      pts.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .85, vy: (Math.random() - .5) * .85,
+        r: Math.random() * 1.8 + 1
+      });
+    }
+    return function frame() {
+      ctx.fillStyle = "#080b12";
+      ctx.fillRect(0, 0, W, H);
+
+      const g = ctx.createRadialGradient(W * .32, H * .3, 0, W * .32, H * .3, W * .72);
+      g.addColorStop(0, "rgba(99,102,241,.24)");
+      g.addColorStop(1, "rgba(99,102,241,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < N; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+
+      const LIM = 128;
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < LIM) {
+            ctx.strokeStyle = "rgba(139,141,245," + ((1 - d / LIM) * .42).toFixed(3) + ")";
+            ctx.lineWidth = .8;
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        ctx.fillStyle = "rgba(205,210,255,.92)";
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, pts[i].r, 0, 6.2832);
+        ctx.fill();
+      }
+    };
+  }
+
+  function animWaves(ctx, W, H) {
+    return function frame(t) {
+      const time = t / 1000;
+      ctx.fillStyle = "#0a0d14";
+      ctx.fillRect(0, 0, W, H);
+
+      for (let k = 4; k >= 0; k--) {
+        const grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, "hsla(" + (238 + k * 14) + ",82%,66%," + (0.30 - k * 0.04) + ")");
+        grad.addColorStop(1, "hsla(" + (192 + k * 20) + ",88%,62%," + (0.14 - k * 0.02) + ")");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let x = 0; x <= W; x += 10) {
+          const y = H * 0.56
+            + Math.sin(x * 0.0062 + time * 1.05 + k * 0.85) * (38 + k * 15)
+            + Math.cos(x * 0.0113 + time * 0.68 + k) * 20;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "rgba(251,191,36,.9)";
+      ctx.beginPath();
+      ctx.arc(W * 0.78, H * 0.22, 26, 0, 6.2832);
+      ctx.fill();
+    };
+  }
+
+  const ANIMS = { particles: animParticles, waves: animWaves };
+
+  function startAnim(canvas, type) {
+    const ctx = canvas.getContext("2d");
+    const frame = (ANIMS[type] || animParticles)(ctx, canvas.width, canvas.height);
+    let raf = 0, stopped = false;
+
+    function loop(t) {
+      if (stopped) return;
+      frame(t);
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+
+    return function stop() {
+      stopped = true;
+      cancelAnimationFrame(raf);
+    };
+  }
+
+  /* 把動畫接到 video 元素 */
+  function bindAnimToVideo(video, type, w, h) {
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const stop = startAnim(canvas, type);
+
+    if (typeof canvas.captureStream === "function") {
+      try {
+        video.srcObject = canvas.captureStream(30);
+        const p = video.play();
+        if (p && p.catch) p.catch(function () {});
+        return stop;
+      } catch (e) { /* 落回 canvas */ }
+    }
+    stop();
+
+    // 降級：直接顯示 canvas
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.objectFit = "cover";
+    if (video.parentNode) video.parentNode.replaceChild(canvas, video);
+
+    // 重新啟動（前面的 stop 已停）
+    const stop2 = startAnim(canvas, type);
+    return stop2;
+  }
+
+  let demoStops = [];
+
+  function mountVideoDemos() {
+    demoStops.forEach(function (fn) { fn(); });
+    demoStops = [];
+
+    document.querySelectorAll(".video-frame[data-anim]").forEach(function (frame) {
+      const video = frame.querySelector("video");
+      if (!video) return;
+      const stop = bindAnimToVideo(video, frame.dataset.anim, 960, 540);
+      demoStops.push(stop);
+    });
+  }
+
+  /* ==========================================================
+     ④ 渲染
+     ========================================================== */
+  function renderArticles() {
+    const box = $("#articles-grid");
+    box.innerHTML = state.articles.map((a, i) => `
+      <article class="card article-card reveal" data-type="article" data-index="${i}"
+               tabindex="0" role="button" aria-label="閱讀：${esc(a.title)}">
+        <div class="thumb">
+          <img src="${esc(a.cover || placeholder(a.title))}" alt="${esc(a.title)}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="meta">
+            ${a.date ? `<span>${esc(a.date)}</span>` : ""}
+            ${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+          </div>
+          <h3>${esc(a.title)}</h3>
+          <p class="excerpt">${esc(a.excerpt || "")}</p>
+          <span class="more">閱讀全文 →</span>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderGallery() {
+    const box = $("#gallery-grid");
+    box.innerHTML = state.gallery.map((g, i) => `
+      <figure class="card img-card reveal" data-type="image" data-index="${i}"
+              tabindex="0" role="button" aria-label="放大檢視：${esc(g.title)}">
+        ${g.preview ? '<span class="badge-preview">預覽</span>' : ""}
+        <div class="thumb">
+          <img src="${esc(g.src || placeholder(g.title, 1200, 900))}"
+               alt="${esc(g.title)}" loading="lazy">
+        </div>
+        <figcaption>${esc(g.title)}${g.desc ? `<span>${esc(g.desc)}</span>` : ""}</figcaption>
+      </figure>
+    `).join("");
+  }
+
+  function renderVideos() {
+    const box = $("#videos-grid");
+    box.innerHTML = state.videos.map((v, i) => {
+      const poster = v.poster || placeholder(v.title || "影片", 1280, 720);
+      return `
+      <article class="card video-card reveal" data-type="video" data-index="${i}"
+               tabindex="0" role="button" aria-label="播放：${esc(v.title)}">
+        ${v.preview ? '<span class="badge-preview">預覽</span>' : ""}
+        <div class="video-frame"${v.anim ? ` data-anim="${esc(v.anim)}"` : ""}>
+          <video ${v.anim ? "muted" : `src="${esc(v.src)}"`} poster="${esc(poster)}"
+                 preload="metadata" playsinline></video>
+        </div>
+        <div class="card-body">
+          <h3>${esc(v.title)}</h3>
+          <p class="excerpt">${esc(v.desc || "")}</p>
+        </div>
+      </article>`;
+    }).join("");
+
+    mountVideoDemos();
+  }
+
+  function renderLinks() {
+    const box = $("#links-grid");
+    box.innerHTML = state.links.map((l) => `
+      <a class="card link-card reveal" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="ico">${esc(l.icon || String(l.title).slice(0, 1))}</div>
+        <div class="lc-body">
+          <h3>${esc(l.title)}</h3>
+          <p>${esc(l.desc || "")}</p>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    `).join("");
+  }
+
+  function renderContact() {
+    const c = DATA.contact;
+    $("#contact-title").textContent = c.title;
+    $("#contact-text").textContent = c.text;
+    $("#contact-list").innerHTML = (c.items || []).map((it) => {
+      const ext = /^https?:/i.test(it.href);
+      return `<li><a href="${esc(it.href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>` +
+             `${esc(it.icon || "")} ${esc(it.label)}</a></li>`;
+    }).join("");
+  }
+
+  /* 圖片載入失敗 → 佔位圖 */
+  document.addEventListener("error", function (e) {
+    const el = e.target;
+    if (el.tagName === "IMG" && !el.dataset.failed) {
+      el.dataset.failed = "1";
+      el.src = placeholder(el.alt || "圖片遺失", 1200, 900);
+    }
+  }, true);
+
+  /* ==========================================================
+     ⑤ 燈箱
+     ========================================================== */
+  const lb = $("#lightbox");
+  const lbInner = $("#lb-inner");
+  const lbCaption = $("#lb-caption");
+  let lbStop = null;
+
+  function openLightbox(html, caption, isArticle) {
+    lbInner.className = "lb-inner" + (isArticle ? " is-article" : "");
+    lbInner.innerHTML = html;
+    lbCaption.textContent = caption || "";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $(".lb-close").focus();
+  }
+
+  function closeLightbox() {
+    if (lbStop) { lbStop(); lbStop = null; }
+    lb.classList.remove("open");
+    lbInner.className = "lb-inner";
+    lbInner.innerHTML = "";
+    lbCaption.textContent = "";
+    document.body.style.overflow = "";
+  }
+
+  function openCard(type, i) {
+    if (type === "article") {
+      const a = state.articles[i];
+      if (!a) return;
+      const meta = [
+        a.date ? `<span>${esc(a.date)}</span>` : "",
+        (a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")
+      ].join("");
+      openLightbox(
+        `<h2>${esc(a.title)}</h2>` +
+        (meta ? `<div class="meta">${meta}</div>` : "") +
+        `<div class="prose">${a.content || `<p>${esc(a.excerpt || "")}</p>`}</div>`,
+        "", true
+      );
+    } else if (type === "image") {
+      const g = state.gallery[i];
+      if (!g) return;
+      openLightbox(
+        `<img src="${esc(g.src || placeholder(g.title, 1600, 1200))}" alt="${esc(g.title)}">`,
+        [g.title, g.desc].filter(Boolean).join(" · "), false
+      );
+    } else if (type === "video") {
+      const v = state.videos[i];
+      if (!v) return;
+
+      if (v.anim) {
+        openLightbox(`<video controls autoplay muted playsinline></video>`, v.title || "", false);
+        const vid = lbInner.querySelector("video");
+        if (vid) lbStop = bindAnimToVideo(vid, v.anim, 1280, 720);
+      } else {
+        openLightbox(`<video src="${esc(v.src)}" controls autoplay playsinline></video>`, v.title || "", false);
+        const vid = lbInner.querySelector("video");
+        if (vid) {
+          vid.addEventListener("error", function () {
+            lbCaption.textContent = "⚠️ 影片無法載入，請確認檔案路徑是否正確";
+          });
+        }
+      }
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const card = e.target.closest("[data-type]");
+    if (card) openCard(card.dataset.type, Number(card.dataset.index));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-type]")) {
+      e.preventDefault();
+      e.target.click();
+    }
+    if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox();
+  });
+
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb || e.target.closest(".lb-close")) closeLightbox();
+  });
+
+  /* ==========================================================
+     ⑥ 拖放預覽
+     ========================================================== */
+  const overlay = $("#drop-overlay");
+  let dragDepth = 0;
+
+  function isFileDrag(e) {
+    return e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf("Files") !== -1;
+  }
+
+  window.addEventListener("dragenter", function (e) {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    overlay.classList.add("show");
+  });
+
+  window.addEventListener("dragover", function (e) {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  });
+
+  window.addEventListener("dragleave", function (e) {
+    if (!isFileDrag(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) overlay.classList.remove("show");
+  });
+
+  window.addEventListener("drop", function (e) {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    overlay.classList.remove("show");
+
+    const files = Array.from(e.dataTransfer.files || []);
+    let added = 0;
+
+    files.forEach(function (f) {
+      const name = f.name.replace(/\.[^.]+$/, "");
+      const url = URL.createObjectURL(f);
+      blobUrls.push(url);
+
+      if (f.type.indexOf("image/") === 0) {
+        state.gallery.unshift({ title: name, desc: "臨時預覽 · " + f.name, src: url, preview: true });
+        added++;
+      } else if (f.type.indexOf("video/") === 0) {
+        state.videos.unshift({ title: name, desc: "臨時預覽 · " + f.name, src: url, preview: true });
+        added++;
+      }
+    });
+
+    if (added) {
+      renderGallery();
+      renderVideos();
+      observeReveals();
+      toast("已加入 " + added + " 個臨時預覽（重新整理後消失）");
+    } else {
+      toast("只支援圖片與影片檔案");
+    }
+  });
+
+  /* 提示條關閉 */
+  (function () {
+    const bar = $("#tipbar");
+    try { if (localStorage.getItem("hideTip") === "1") bar.hidden = true; } catch (e) {}
+    bar.querySelector(".note-close").addEventListener("click", function () {
+      bar.hidden = true;
+      try { localStorage.setItem("hideTip", "1"); } catch (e) {}
+    });
+  })();
+
+  /* ==========================================================
+     ⑦ 主題切換
+     ========================================================== */
+  const themeBtn = $("#theme-toggle");
+
+  function syncThemeButton() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-label", dark ? "切換為淺色模式" : "切換為深色模式");
+  }
+
+  themeBtn.addEventListener("click", function () {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncThemeButton();
+  });
+
+  /* ==========================================================
+     ⑧ 進場動畫
+     ========================================================== */
+  function observeReveals() {
+    const items = document.querySelectorAll(".reveal:not(.in)");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; });
+
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    items.forEach((el) => io.observe(el));
+  }
+
+  /* ==========================================================
+     ⑨ 啟動
+     ========================================================== */
+  renderArticles();
+  renderGallery();
+  renderVideos();
+  renderLinks();
+  renderContact();
+  observeReveals();
+  syncThemeButton();
+  $("#year").textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
