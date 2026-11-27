@@ -3,8 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title> AI空間設計師 · 設計與前端作品集</title>
-<meta name="description" content="石正志的作品集：AI空間設計、虛擬真實視覺與AI建築與室內設計的前端開發。" />
+<title> AI空間設計師 · 免費 3D 提案 · 設計與前端作品集</title>
+<meta name="description" content="石正志的作品集：AI空間設計、虛擬真實視覺與AI建築與室內設計的前端開發。立即申請免費 3D 提案！" />
+
+<!-- ========================================== -->
+<!-- ① Facebook 像素基代碼 (請替換成您的 Pixel ID) -->
+<!-- ========================================== -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'YOUR_PIXEL_ID'); // 🔴 请将 YOUR_PIXEL_ID 替换为您的真实 Pixel ID
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+/></noscript>
+<!-- ========================================== -->
 
 <script>
   (function () {
@@ -70,6 +90,26 @@ button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 
+/* ---------- 緊迫感橫幅 ---------- */
+.urgency-banner {
+  background: linear-gradient(90deg, #dc2626, #ea580c);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+}
+
 /* ---------- 導覽 ---------- */
 .site-header{
   position:sticky;top:0;z-index:50;
@@ -124,6 +164,26 @@ button{font:inherit;cursor:pointer;color:inherit}
 .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));
   color:var(--on-accent);border-color:transparent}
+
+/* ---------- 點擊計數器 ---------- */
+.click-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.click-counter .num {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .stats{
   display:flex;justify-content:center;gap:clamp(24px,6vw,64px);
   flex-wrap:wrap;margin-top:46px;padding-top:30px;
@@ -131,6 +191,96 @@ button{font:inherit;cursor:pointer;color:inherit}
 }
 .stat b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 .stat span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- 免費 3D 提案區塊 ---------- */
+.offer-section {
+  padding: 60px 0;
+}
+.offer-box {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 56px);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border-radius: 24px;
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.offer-box::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -60%;
+  width: 600px;
+  height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(139,141,245,.4), transparent 65%);
+  pointer-events: none;
+}
+.offer-box > * { position: relative; }
+.offer-box .badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.15);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+.offer-box h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+.offer-box h2 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #fbbf24, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.offer-box p {
+  margin: 0 auto;
+  max-width: 560px;
+  color: rgba(255,255,255,.78);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.offer-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.btn-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1e1b4b;
+  border: none;
+  box-shadow: 0 4px 20px rgba(251, 191, 36, .35);
+  transition: transform .2s, box-shadow .2s;
+  cursor: pointer;
+}
+.btn-offer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(251, 191, 36, .45);
+}
+.offer-note {
+  margin-top: 20px;
+  font-size: .82rem;
+  color: rgba(255,255,255,.55);
+}
 
 /* ---------- 區塊 ---------- */
 .section{padding:60px 0}
@@ -374,10 +524,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <body id="top">
 
+<!-- 緊迫感橫幅 -->
+<div class="urgency-banner">
+  ⚠️ 產業警訊：免費 3D 提案已成市場標配，沒有 3D 提案的統包商正在流失訂單
+</div>
+
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="#top" class="logo"><span class="dot"></span>AI空間設計師</a>
     <nav class="nav">
+      <a href="#offer">免費 3D 提案</a>
       <a href="#projects">專案</a>
       <a href="#videos">動態</a>
       <a href="#contact">聯絡</a>
@@ -391,19 +547,51 @@ button{font:inherit;cursor:pointer;color:inherit}
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">建築設計 · 室內設計 · AI空間設計</p>
-      <h1>把夢想的空間<br>變成<em>可實現</em>的空間</h1>
+      <h1>你的競爭對手<br>已經在用 <em>3D 提案</em> 搶客了</h1>
       <p class="lead">
-        我是一名AI空間設計師與前端的創作者，擅長把夢想的空間變成可實現的生活空間。
-        這裡放了我的作品、動態實驗與技術筆記。
+        統包商、系統家具門市、設計公司都在問：「為什麼客戶看完 3D 圖就簽約了？」
+        因為 3D 提案把「想像」變成「看見」，把「不確定」變成「信任」。
+        我提供免費 3D 提案服務，幫你拿下那些還在猶豫的訂單。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">瀏覽作品</a>
-        <a class="btn" href="#contact">與我聯絡</a>
+        <a class="btn btn-primary" href="#offer">立即申請免費 3D 提案</a>
+        <a class="btn" href="#projects">先看作品</a>
       </div>
+
+      <div class="click-counter">
+        🔥 本月已協助 <span class="num" id="click-counter-num">0</span> 位業主取得免費 3D 提案
+      </div>
+
       <div class="stats">
         <div class="stat"><b>2</b><span>個專案作品</span></div>
         <div class="stat"><b>3</b><span>支3D動畫影片</span></div>
         <div class="stat"><b>5</b><span>年實務經驗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 免費 3D 提案區塊 -->
+  <section class="offer-section" id="offer">
+    <div class="wrap">
+      <div class="offer-box reveal">
+        <span class="badge">限時免費 · 名額有限</span>
+        <h2>免費取得你的<em>專屬 3D 空間提案</em></h2>
+        <p>
+          不用再花錢請設計師畫圖，也不用等兩週。給我你的戶型圖或現場照片，
+          我用 AI + SketchUp 在 3 個工作天內產出 3D 空間提案，直接幫你向客戶提案。
+        </p>
+        <p style="margin-top:16px;font-size:.9rem;color:rgba(255,255,255,.6);">
+          🎯 適合：室內裝潢統包商 · 系統家具門市 · 系統廚具門市 · 自地自建屋主 · 房仲 · 設計公司
+        </p>
+        <div class="offer-actions">
+          <!-- 替換了 onclick 事件，直接導向 Google 表單 -->
+          <button class="btn-offer" type="button" onclick="goToGoogleForm('offer-btn')">
+            🚀 立即免費申請
+          </button>
+        </div>
+        <p class="offer-note">
+          點擊後將開啟新分頁填寫表單 · 名額每月限量 10 位
+        </p>
       </div>
     </div>
   </section>
@@ -432,7 +620,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <div class="wrap">
       <div class="contact-box reveal">
         <h2 id="contact-title">有案子想聊聊？</h2>
-        <p id="contact-text">無論是自地自建、老屋改造，都歡迎來信合作。</p>
+        <p id="contact-text">無論建築設計、室內設計、AI空間設計，對有3D工程設計需求的統包商、系統櫃門市，都歡迎來信合作。</p>
         <ul class="contact-list" id="contact-list"></ul>
       </div>
     </div>
@@ -514,7 +702,7 @@ button{font:inherit;cursor:pointer;color:inherit}
         title: "青嚴富遇東海商圈預售屋2026年",
         desc: "SketchUp 3D繪製 · 場景動畫製作",
         src: "videos/videos_01.mp4",
-        poster: "images/videos_01-cover.jpg" 
+        poster: "images/videos_01-cover.jpg"
       },
       {
         title: "歐式小別墅自地自建",
@@ -556,7 +744,6 @@ button{font:inherit;cursor:pointer;color:inherit}
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  // 產生 SVG 佔位圖（當圖片讀取失敗時顯示）
   function placeholder(label, w, h) {
     w = w || 1200; h = h || 900;
     label = String(label || "作品");
@@ -770,7 +957,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   /* ==========================================================
      ⑤ 事件綁定
      ========================================================== */
-  
+
   // 1. 監聽燈箱關閉（點擊 ✕ 按鈕或點擊背景黑底）
   lb.addEventListener("click", function (e) {
     if (e.target === lb || e.target.closest(".lb-close")) {
@@ -932,6 +1119,62 @@ button{font:inherit;cursor:pointer;color:inherit}
   $("#year").textContent = new Date().getFullYear();
 
 })();
+
+/* ============================================================
+   Facebook Pixel 事件追蹤 & 點擊計數器邏輯
+   ============================================================ */
+
+// 🔴 請將下方的網址替換為您的 Google 表單短網址
+const GOOGLE_FORM_URL = "https://forms.gle/mF9yUaa6wXXoGuaq8";
+
+// 1. 點擊計數器（LocalStorage 持久化，模擬熱門程度）
+function getClickCount() {
+  try {
+    return parseInt(localStorage.getItem('lead_click_count') || '0', 10);
+  } catch (e) {
+    return 0;
+  }
+}
+
+function incrementClickCounter() {
+  try {
+    const current = getClickCount();
+    const next = current + 1;
+    localStorage.setItem('lead_click_count', next);
+    const el = document.getElementById('click-counter-num');
+    if (el) {
+      el.textContent = (128 + next).toLocaleString('zh-TW');
+    }
+  } catch (e) {}
+}
+
+// 2. 點擊「免費申請」按鈕：追蹤 Pixel 並開啟 Google 表單
+function goToGoogleForm(source) {
+  // 觸發 FB Pixel 的 Lead 事件
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Lead', {
+      content_name: 'free_3d_proposal_click',
+      content_category: 'Interior Design',
+      source: source || 'unknown'
+    });
+  }
+  
+  // 增加計數器
+  incrementClickCounter();
+
+  // 在新分頁開啟 Google 表單
+  window.open(GOOGLE_FORM_URL, '_blank');
+}
+
+// 頁面載入時顯示當前計數
+document.addEventListener('DOMContentLoaded', function () {
+  const el = document.getElementById('click-counter-num');
+  if (el) {
+    const base = 128;
+    const real = getClickCount();
+    el.textContent = (base + real).toLocaleString('zh-TW');
+  }
+});
 </script>
 </body>
 </html>
