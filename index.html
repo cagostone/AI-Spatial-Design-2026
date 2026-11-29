@@ -377,12 +377,12 @@ button{font:inherit;cursor:pointer;color:inherit}
   <h4>📊 站長專用數據看板 (僅用於評估廣告效益)</h4>
   <div class="admin-stats-grid">
     <div class="admin-stat-box">
-      <span>1. 網頁開啟次數</span>
-      <strong id="stat-views">0</strong>
+      <span>1. 網頁開啟次數 (全網)</span>
+      <strong id="stat-views">--</strong>
     </div>
     <div class="admin-stat-box">
-      <span>2. 表單按鈕點擊總數</span>
-      <strong id="stat-clicks">0</strong>
+      <span>2. 表單按鈕點擊總數 (全網)</span>
+      <strong id="stat-clicks">--</strong>
     </div>
   </div>
   <button class="admin-reset-btn" onclick="resetStats()">重置所有數據 (歸零)</button>
@@ -779,52 +779,58 @@ button{font:inherit;cursor:pointer;color:inherit}
 })();
 
 /* ============================================================
-   數據追蹤、計數器與 FB Pixel 整合邏輯
+   🟢 全網真實計數器 (串接 CountAPI) & FB Pixel 整合
    ============================================================ */
 
 const GOOGLE_FORM_URL = "https://forms.gle/mF9yUaa6wXXoGuaq8";
 
-// 初始化 LocalStorage 數值
-const defaultStats = { views: 128, clicks: 0 }; // 網頁瀏覽預設從 128 開始顯示
-let stats = { ...defaultStats };
+// 設定 CountAPI 的網址 (你可以自己修改專案名稱)
+const API_URL_VIEWS = "https://api.countapi.xyz/hit/ai3d-proposal-2026/views";
+const API_URL_CLICKS = "https://api.countapi.xyz/hit/ai3d-proposal-2026/clicks";
 
-try {
-  const savedStats = localStorage.getItem('site_stats_v2'); // 更換 key 避免舊數據衝突
-  if (savedStats) stats = JSON.parse(savedStats);
-} catch(e) {}
-
-// 更新看板 UI
-function updateDashboardUI() {
-  const elViews = document.getElementById('stat-views');
-  const elClicks = document.getElementById('stat-clicks');
-  if (elViews) elViews.textContent = stats.views.toLocaleString('zh-TW');
-  if (elClicks) elClicks.textContent = stats.clicks.toLocaleString('zh-TW');
-}
-
-// 儲存數據
-function saveStats() {
-  try { localStorage.setItem('site_stats_v2', JSON.stringify(stats)); } catch(e) {}
-  updateDashboardUI();
-}
-
-// 1. 網頁開啟計數 (同一個造訪 Session 只算一次)
-function countPageView() {
-  if (!sessionStorage.getItem('viewed')) {
-    stats.views += 1;
-    saveStats();
-    sessionStorage.setItem('viewed', '1');
-  } else {
-    updateDashboardUI();
+// 1. 取得真實的全網瀏覽次數並顯示
+async function updateGlobalViews() {
+  try {
+    // 基礎值 128 (為了好看，假設已經有 128 人)
+    const baseViews = 128;
+    
+    // 呼叫 API 讓瀏覽次數 +1，並取得最新數字
+    const res = await fetch(API_URL_VIEWS);
+    const data = await res.json();
+    const totalViews = baseViews + data.value;
+    
+    // 更新畫面上的兩個數字
+    const heatEl = document.getElementById('heat-counter-num');
+    const statViewsEl = document.getElementById('stat-views');
+    
+    if (heatEl) heatEl.textContent = totalViews.toLocaleString('zh-TW');
+    if (statViewsEl) statViewsEl.textContent = totalViews.toLocaleString('zh-TW');
+  } catch (error) {
+    console.log('計數器 API 讀取失敗', error);
+    // 如果 API 掛掉，至少顯示 128 避免破版
+    const heatEl = document.getElementById('heat-counter-num');
+    const statViewsEl = document.getElementById('stat-views');
+    if (heatEl) heatEl.textContent = '128+'; 
+    if (statViewsEl) statViewsEl.textContent = '128+'; 
   }
 }
 
 // 2. 點擊表單按鈕總數追蹤
-function trackFormClick(source) {
-  stats.clicks += 1;
+async function trackFormClick(source) {
+  // 觸發 FB Pixel 事件
   if (typeof fbq !== 'undefined') {
     fbq('track', 'Lead', { content_name: source });
   }
-  saveStats();
+  
+  // 更新站長看板點擊數
+  try {
+    const res = await fetch(API_URL_CLICKS);
+    const data = await res.json();
+    const statClicksEl = document.getElementById('stat-clicks');
+    if (statClicksEl) statClicksEl.textContent = data.value.toLocaleString('zh-TW');
+  } catch (error) {
+    console.log('點擊計數 API 失敗');
+  }
 }
 
 // 3. 跳轉 Google 表單
@@ -833,20 +839,23 @@ function goToGoogleForm(source) {
   window.open(GOOGLE_FORM_URL, '_blank');
 }
 
-// 4. 手動重置數據
+// 4. 移除原本的歸零按鈕 (因為現在是全網共享，不能隨便歸零)
 function resetStats() {
-  if(confirm('確定要將所有統計數據歸零嗎？')) {
-    stats = { views: 0, clicks: 0 };
-    saveStats();
-  }
+  alert('現在已改為「全網真實計數」，無法從前端隨意歸零喔！');
 }
 
 // 網頁載入時執行
 document.addEventListener('DOMContentLoaded', function () {
-  countPageView();
-  // 同步更新首頁那個對外顯示的「火熱計數器」
-  const heatEl = document.getElementById('heat-counter-num');
-  if(heatEl) heatEl.textContent = stats.views.toLocaleString('zh-TW');
+  updateGlobalViews(); // 向伺服器取得最新數字
+  
+  // 額外抓取一次點擊總數顯示在站長看板
+  fetch(API_URL_CLICKS)
+    .then(res => res.json())
+    .then(data => {
+      const statClicksEl = document.getElementById('stat-clicks');
+      if (statClicksEl) statClicksEl.textContent = data.value.toLocaleString('zh-TW');
+    })
+    .catch(err => console.log('取得點擊數失敗'));
 });
 </script>
 </body>
