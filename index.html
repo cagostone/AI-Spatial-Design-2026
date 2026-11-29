@@ -778,25 +778,30 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 })();
 
-// ============================================================
-// 🟢 更新版：全網真實計數器 (串接 Tallywire API)
-// ============================================================
+/* ============================================================
+   🟢 全網真實計數器 (串接 CounterAPI.dev) & FB Pixel 整合
+   ============================================================ */
 
 const GOOGLE_FORM_URL = "https://forms.gle/mF9yUaa6wXXoGuaq8";
 
-// 使用 Tallywire 免費計數 API 作為 CountAPI 的替代方案
-const API_URL_VIEWS = "https://tallywire.cronpulse.workers.dev/hit/ai3d-proposal-2026-views";
-const API_URL_CLICKS = "https://tallywire.cronpulse.workers.dev/hit/ai3d-proposal-2026-clicks";
+// 使用 CounterAPI.dev 替代已失效的 CountAPI
+const API_URL_VIEWS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/views/up";
+const API_URL_CLICKS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/clicks/up";
+const API_GET_VIEWS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/views";
+const API_GET_CLICKS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/clicks";
 
-// 1. 取得全網瀏覽次數並顯示
+// 1. 取得真實的全網瀏覽次數並顯示
 async function updateGlobalViews() {
   try {
+    // 基礎值 128 (為了好看，假設已經有 128 人)
     const baseViews = 128;
+    
+    // 呼叫 API 讓瀏覽次數 +1，並取得最新數字
     const res = await fetch(API_URL_VIEWS);
     const data = await res.json();
-    // Tallywire 回傳的格式通常是 { value: xxx }
     const totalViews = baseViews + (data.value || 0);
     
+    // 更新畫面上的兩個數字
     const heatEl = document.getElementById('heat-counter-num');
     const statViewsEl = document.getElementById('stat-views');
     
@@ -804,6 +809,7 @@ async function updateGlobalViews() {
     if (statViewsEl) statViewsEl.textContent = totalViews.toLocaleString('zh-TW');
   } catch (error) {
     console.log('計數器 API 讀取失敗', error);
+    // 如果 API 掛掉，至少顯示 128 避免破版
     const heatEl = document.getElementById('heat-counter-num');
     const statViewsEl = document.getElementById('stat-views');
     if (heatEl) heatEl.textContent = '128+'; 
@@ -813,10 +819,12 @@ async function updateGlobalViews() {
 
 // 2. 點擊表單按鈕總數追蹤
 async function trackFormClick(source) {
+  // 觸發 FB Pixel 事件
   if (typeof fbq !== 'undefined') {
     fbq('track', 'Lead', { content_name: source });
   }
   
+  // 更新站長看板點擊數
   try {
     const res = await fetch(API_URL_CLICKS);
     const data = await res.json();
@@ -833,15 +841,17 @@ function goToGoogleForm(source) {
   window.open(GOOGLE_FORM_URL, '_blank');
 }
 
-// 4. 重置按鈕 (全網共享，無法歸零)
+// 4. 移除原本的歸零按鈕 (因為現在是全網共享，不能隨便歸零)
 function resetStats() {
   alert('現在已改為「全網真實計數」，無法從前端隨意歸零喔！');
 }
 
 // 網頁載入時執行
 document.addEventListener('DOMContentLoaded', function () {
-  updateGlobalViews();
-  fetch(API_URL_CLICKS)
+  updateGlobalViews(); // 向伺服器取得最新數字
+  
+  // 額外抓取一次點擊總數顯示在站長看板 (這裡不觸發 +1)
+  fetch(API_GET_CLICKS)
     .then(res => res.json())
     .then(data => {
       const statClicksEl = document.getElementById('stat-clicks');
