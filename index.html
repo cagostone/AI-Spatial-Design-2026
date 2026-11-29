@@ -779,29 +779,31 @@ button{font:inherit;cursor:pointer;color:inherit}
 })();
 
 /* ============================================================
-   🟢 全網真實計數器 (串接 CounterAPI.dev) & FB Pixel 整合
+   🟢 全網真實計數器 (串接 Abacus API) & FB Pixel 整合
    ============================================================ */
 
 const GOOGLE_FORM_URL = "https://forms.gle/mF9yUaa6wXXoGuaq8";
 
-// 使用 CounterAPI.dev 替代已失效的 CountAPI
-const API_URL_VIEWS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/views/up";
-const API_URL_CLICKS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/clicks/up";
-const API_GET_VIEWS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/views";
-const API_GET_CLICKS = "https://api.counterapi.dev/v1/ai3d-proposal-2026/clicks";
+// 使用 Abacus API 替代已失效的 CountAPI
+const ABACUS_NAMESPACE = "ai3d-proposal-2026";
+const ABACUS_KEY_VIEWS = "views";
+const ABACUS_KEY_CLICKS = "clicks";
+
+const API_HIT_VIEWS = `https://abacus.jasoncameron.dev/hit/${ABACUS_NAMESPACE}/${ABACUS_KEY_VIEWS}`;
+const API_GET_VIEWS = `https://abacus.jasoncameron.dev/get/${ABACUS_NAMESPACE}/${ABACUS_KEY_VIEWS}`;
+const API_HIT_CLICKS = `https://abacus.jasoncameron.dev/hit/${ABACUS_NAMESPACE}/${ABACUS_KEY_CLICKS}`;
+const API_GET_CLICKS = `https://abacus.jasoncameron.dev/get/${ABACUS_NAMESPACE}/${ABACUS_KEY_CLICKS}`;
 
 // 1. 取得真實的全網瀏覽次數並顯示
 async function updateGlobalViews() {
   try {
-    // 基礎值 128 (為了好看，假設已經有 128 人)
-    const baseViews = 128;
+    const baseViews = 128; // 基礎值，讓頁面看起來已經有人在用
     
     // 呼叫 API 讓瀏覽次數 +1，並取得最新數字
-    const res = await fetch(API_URL_VIEWS);
+    const res = await fetch(API_HIT_VIEWS);
     const data = await res.json();
     const totalViews = baseViews + (data.value || 0);
     
-    // 更新畫面上的兩個數字
     const heatEl = document.getElementById('heat-counter-num');
     const statViewsEl = document.getElementById('stat-views');
     
@@ -809,7 +811,6 @@ async function updateGlobalViews() {
     if (statViewsEl) statViewsEl.textContent = totalViews.toLocaleString('zh-TW');
   } catch (error) {
     console.log('計數器 API 讀取失敗', error);
-    // 如果 API 掛掉，至少顯示 128 避免破版
     const heatEl = document.getElementById('heat-counter-num');
     const statViewsEl = document.getElementById('stat-views');
     if (heatEl) heatEl.textContent = '128+'; 
@@ -819,14 +820,12 @@ async function updateGlobalViews() {
 
 // 2. 點擊表單按鈕總數追蹤
 async function trackFormClick(source) {
-  // 觸發 FB Pixel 事件
   if (typeof fbq !== 'undefined') {
     fbq('track', 'Lead', { content_name: source });
   }
   
-  // 更新站長看板點擊數
   try {
-    const res = await fetch(API_URL_CLICKS);
+    const res = await fetch(API_HIT_CLICKS);
     const data = await res.json();
     const statClicksEl = document.getElementById('stat-clicks');
     if (statClicksEl) statClicksEl.textContent = (data.value || 0).toLocaleString('zh-TW');
@@ -841,16 +840,16 @@ function goToGoogleForm(source) {
   window.open(GOOGLE_FORM_URL, '_blank');
 }
 
-// 4. 移除原本的歸零按鈕 (因為現在是全網共享，不能隨便歸零)
+// 4. 移除歸零按鈕 (全網共享無法從前端歸零)
 function resetStats() {
   alert('現在已改為「全網真實計數」，無法從前端隨意歸零喔！');
 }
 
 // 網頁載入時執行
 document.addEventListener('DOMContentLoaded', function () {
-  updateGlobalViews(); // 向伺服器取得最新數字
+  updateGlobalViews();
   
-  // 額外抓取一次點擊總數顯示在站長看板 (這裡不觸發 +1)
+  // 額外抓取一次點擊總數顯示在站長看板 (這裡不觸發 +1，使用 GET)
   fetch(API_GET_CLICKS)
     .then(res => res.json())
     .then(data => {
@@ -859,5 +858,6 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .catch(err => console.log('取得點擊數失敗'));
 });
+</script>
 </body>
 </html>
