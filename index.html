@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AI3D | 免費空間提案 · 石正志作品集</title>
-<meta name="facebook-domain-verification" content="cir4kq6pznlisten40uepo14ykr477" />
-<meta name="description" content="石正志的作品集：AI空間設計、虛擬真實視覺與AI建築與室內設計的前端開發。立即申請免費 3D 提案！" />
+<title>AI3D | 免費 3D 提案 + 工程預算 · 石正志作品集</title>
+<meta name="description" content="石正志的作品集：AI空間設計、虛擬真實視覺與AI建築與室內設計的前端開發。立即申請免費 3D 提案與工程預算！" />
 
 <!-- 🟢 自訂 Favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f46e5'/%3E%3Ctext x='50' y='42' fill='%23ffffff' font-size='34' font-family='sans-serif' font-weight='bold' text-anchor='middle' dominant-baseline='middle'%3EAI%3C/text%3E%3Ctext x='50' y='74' fill='%23fbbf24' font-size='28' font-family='sans-serif' font-weight='bold' text-anchor='middle' dominant-baseline='middle'%3E3D%3C/text%3E%3C/svg%3E">
@@ -108,11 +107,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .btn-huge-cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   padding: 22px 44px; border-radius: 20px;
-  font-weight: 900; font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 900; font-size: clamp(1.15rem, 2.8vw, 1.5rem);
   background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1e1b4b;
   border: none; box-shadow: 0 10px 40px rgba(251, 191, 36, .4);
   transition: transform .2s, box-shadow .2s;
-  cursor: pointer; width: 100%; max-width: 450px;
+  cursor: pointer; width: 100%; max-width: 480px;
   text-shadow: 0 1px 2px rgba(255,255,255,.3);
   animation: glow-pulse 2s infinite;
 }
@@ -143,6 +142,40 @@ button{font:inherit;cursor:pointer;color:inherit}
 .btn-offer{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:1rem;background:linear-gradient(135deg, #fbbf24, #f59e0b);color:#1e1b4b;border:none;box-shadow:0 4px 20px rgba(251, 191, 36, .35);transition:transform .2s, box-shadow .2s;cursor:pointer;}
 .btn-offer:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(251, 191, 36, .45);}
 .offer-note{margin-top:20px;font-size:.82rem;color:rgba(255,255,255,.55);}
+
+/* 🟢 新增：雙重提案卡片樣式 */
+.offer-features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+.offer-feature-item {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 20px;
+  border-radius: 16px;
+  flex: 1 1 250px;
+  max-width: 320px;
+  text-align: left;
+}
+.offer-feature-item .icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.offer-feature-item h4 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: #fbbf24;
+}
+.offer-feature-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.5;
+}
 
 /* 區塊與卡片 */
 .section{padding:60px 0}
@@ -270,7 +303,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="wrap header-inner">
     <a href="#top" class="logo"><span class="dot"></span>AI空間設計師</a>
     <nav class="nav">
-      <a href="#offer">免費 3D 提案</a>
+      <a href="#offer">免費雙重提案</a>
       <a href="#projects">專案</a>
       <a href="#videos">動態</a>
       <a href="#contact">聯絡</a>
@@ -284,23 +317,23 @@ button{font:inherit;cursor:pointer;color:inherit}
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">建築設計 · 室內設計 · AI空間設計</p>
-      <h1>你的競爭對手<br>已經在用 <em>3D 提案</em> 搶客了</h1>
+      <h1>接案必備！<br>免費獲取 <em>3D 提案 + 工程預算</em></h1>
       <p class="lead">
-        統包商、系統家具門市、設計公司都在問：「為什麼客戶看完 3D 圖就簽約了？」
-        因為 3D 提案把「想像」變成「看見」，把「不確定」變成「信任」。
-        我提供免費 3D 提案服務，幫你拿下那些還在猶豫的訂單。
+        統包商、系統家具門市、設計公司都在問：「為什麼客戶看完圖就簽約了？」
+        因為你給的不只是好看的 3D 圖，更是精準的工程與採購預算！
+        現在填表，我幫你一次搞定「視覺」與「報價」。
       </p>
       
       <!-- 🟢 超大主 CTA 按鈕 (直接跳轉 Google 表單) -->
       <div class="hero-actions">
         <button class="btn-huge-cta" type="button" onclick="goToGoogleForm('hero-direct')">
-          🚀 免費申請 3D 空間提案
+          🚀 免費領取 3D 圖 + 預算表
         </button>
         <a href="#projects" style="color:var(--muted); font-size:0.95rem; text-decoration:underline; text-underline-offset:4px;">↓ 或先看看我的作品案例</a>
       </div>
 
       <div class="click-counter" style="margin-top:26px;">
-        🔥 本月已協助 <span class="num" id="heat-counter-num">128</span> 位業主取得免費 3D 提案
+        🔥 本月已協助 <span class="num" id="heat-counter-num">128</span> 位業主取得免費提案
       </div>
 
       <div class="stats">
@@ -311,23 +344,38 @@ button{font:inherit;cursor:pointer;color:inherit}
     </div>
   </section>
 
-  <!-- 免費 3D 提案區塊 (詳細說服區) -->
+  <!-- 免費雙重提案區塊 (詳細說服區) -->
   <section class="offer-section" id="offer">
     <div class="wrap">
       <div class="offer-box reveal">
         <span class="badge">限時免費 · 名額有限</span>
-        <h2>免費取得你的<em>專屬 3D 空間提案</em></h2>
+        <h2>免費取得你的<em>專屬雙重提案</em></h2>
         <p>
-          不用再花錢請設計師畫圖，也不用等兩週。給我你的戶型圖或現場照片，
-          我用 AI + SketchUp 在 3 個工作天內產出 3D 空間提案，直接幫你向客戶提案。
+          不用再花錢請設計師畫圖，也不用自己熬夜算預算。
+          只要給我你的戶型圖或現場照片，3 個工作天內，我給你最完整的提案包。
         </p>
+
+        <!-- 🟢 新增的雙重提案說明 -->
+        <div class="offer-features">
+          <div class="offer-feature-item">
+            <div class="icon">🎨</div>
+            <h4>1. 專屬 3D 空間提案</h4>
+            <p>用 AI + SketchUp 產出高質感 3D 空間圖，讓客戶「看見」完工後的樣子，直接拿下訂單。</p>
+          </div>
+          <div class="offer-feature-item">
+            <div class="icon">📊</div>
+            <h4>2. 工程與採購預算提案</h4>
+            <p>提供初步的工程報價與建材採購建議，幫你抓準利潤，不再為了報價傷透腦筋。</p>
+          </div>
+        </div>
+
         <p style="margin-top:16px;font-size:.9rem;color:rgba(255,255,255,.6);">
           🎯 適合：室內裝潢統包商 · 系統家具門市 · 系統廚具門市 · 自地自建屋主 · 房仲 · 設計公司
         </p>
         <div class="offer-actions">
           <!-- 這裡保留一個次級按鈕，給已經滑到底部的人點擊 -->
           <button class="btn-offer" type="button" onclick="goToGoogleForm('offer-bottom')">
-            🚀 立即免費申請
+            🚀 立即免費申請雙重提案
           </button>
         </div>
         <p class="offer-note">
@@ -857,7 +905,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const statClicksEl = document.getElementById('stat-clicks');
       if (statClicksEl) statClicksEl.textContent = (data.value || 0).toLocaleString('zh-TW');
     })
-    .catch(err => console.log('取得點擊數失敗'));
+    .catch(err => console.log('取得點數失敗'));
 });
 </script>
 </body>
